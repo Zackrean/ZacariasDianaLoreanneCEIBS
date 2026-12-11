@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+**/Debug/
+**/Release/
+**/campus-inventory.db
+**/campus-inventory.db-shm
+**/campus-inventory.db-wal
+.vs/
+.vscode/
+*.user
+*.suo

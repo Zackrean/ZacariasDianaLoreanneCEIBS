@@ -1,0 +1,4 @@
+@model CampusEquipmentInventory.Models.EquipmentFormViewModel
+@{ ViewData["Title"] = "Add equipment"; }
+<div class="page-heading"><a asp-action="Index" class="back-link">← Back to inventory</a><span class="eyebrow d-block mt-3">INVENTORY MANAGEMENT</span><h1 class="h2 mt-2">Add equipment</h1><p class="text-secondary">Add a new item to the campus catalog.</p></div><div class="form-card card"><div class="card-body p-4"><form asp-action="Create" method="post"><partial name="_Form" model="Model"/><div class="d-flex justify-content-end gap-2 mt-4"><a asp-action="Index" class="btn btn-light">Cancel</a><button class="btn btn-primary">Save equipment</button></div></form></div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial"/> }
