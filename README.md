@@ -1,6 +1,6 @@
 # Campus Equipment Inventory & Borrowing System
 
-An ASP.NET Core MVC application for managing campus equipment, borrowers, and checkouts. The app uses EF Core with SQLite, server-side search and filters, and Bootstrap 5.
+ASP.NET Core MVC app using Entity Framework Core, SQLite, LINQ, and Bootstrap 5.
 
 ## Run locally
 
@@ -12,28 +12,21 @@ dotnet restore
 dotnet run
 ```
 
-Open the local URL printed by `dotnet run`. SQLite creates `campus-inventory.db` on first launch and seeds sample categories, equipment, and two borrowers.
+On first launch, EF Core applies the migration to `campus-inventory-fa4.db`. The database has no seeded categories, equipment, borrowers, or borrowing records. Add a category first, then add equipment. To create a fresh database, stop the app and remove `CampusEquipmentInventory/campus-inventory-fa4.db` (and its `-shm` / `-wal` files), then launch it again.
 
-## Features
+## Requirements implemented
 
-- Search equipment by item name or asset tag; filter by category and availability.
-- Create, edit, and delete equipment. Equipment with borrowing history is retained and can be marked inactive.
-- Record checkouts against a borrower name and student number. A student number identifies one borrower.
-- Validate stock and update available quantities in the same database transaction as checkout or return.
-- Search and filter active and returned borrowing records.
-- Bootstrap layout with inventory, availability, and active loan summaries.
+- Equipment model with the ten specified fields, data annotations, unique asset tags, and category relationship.
+- Category management (create, read, update, delete) so the empty database can be populated through the UI.
+- Equipment create, read, search/filter by item name or asset tag and category, update, and delete.
+- Borrower and borrowing record relationships. Borrowing is blocked for equipment under repair or with insufficient stock; checkout deducts stock and return restores it.
+- Bootstrap 5 cards, tables, and status badges.
+- EF Core SQLite migration in `CampusEquipmentInventory/Migrations`.
 
-## Data model
+## Submission screenshots
 
-- `Equipment` has ten fields, including a unique asset tag, quantity, available stock, category, unit cost, and active status.
-- `Category` has many equipment items.
-- `Borrower` has many borrowing records and a unique student number.
-- `BorrowRecord` links one borrower to one equipment item and stores quantity, checkout date, and return status/date.
+See [`Screenshots/`](Screenshots/) for source code, app behavior, and GitHub workflow evidence. The `fa4-*.png` screenshots show category/equipment creation, inventory read, search/filter, update, delete, stock validation, return, the pushed GitHub branches, and the merged layout conflict. `source-*.png` screenshots cover models, DbContext, controllers, Razor views, and the migration.
 
-## Screenshots
+## GitHub workflow
 
-Screenshots of the running inventory and borrowing pages and the main data/controller code are in [`Screenshots/`](Screenshots/).
-
-## Activity branch workflow
-
-The activity feature branch is `ZacariasDianaLoreanne`. Both it and `main` are pushed to the linked repository. The navbar/footer edits on each branch produced a content conflict in `CampusEquipmentInventory/Views/Shared/_Layout.cshtml`; the conflict was resolved and committed in the merge commit on `main`.
+Repository: `ZacariasDianaLoreanneCEIBS`. The `main` and `ZacariasDianaLoreanne` branches are pushed. Commit `4a8a78d` merges the feature branch into `main` and resolves the deliberate conflict in `CampusEquipmentInventory/Views/Shared/_Layout.cshtml`.

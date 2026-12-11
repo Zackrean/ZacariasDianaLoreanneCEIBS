@@ -14,7 +14,7 @@ public class BorrowingController(InventoryDbContext db) : Controller
         if (!string.IsNullOrWhiteSpace(search))
         {
             var term = search.Trim();
-            query = query.Where(r => EF.Functions.Like(r.Borrower!.FullName, $"%{term}%") || EF.Functions.Like(r.Borrower.StudentNumber, $"%{term}%") || EF.Functions.Like(r.Equipment!.Name, $"%{term}%"));
+            query = query.Where(r => EF.Functions.Like(r.Borrower!.FullName, $"%{term}%") || EF.Functions.Like(r.Borrower.IdNumber, $"%{term}%") || EF.Functions.Like(r.Equipment!.ItemName, $"%{term}%"));
         }
         ViewBag.Search = search; ViewBag.Status = status;
         return View(await query.OrderByDescending(r => r.BorrowDate).ToListAsync());
@@ -27,7 +27,7 @@ public class BorrowingController(InventoryDbContext db) : Controller
         var record = await db.BorrowRecords.SingleOrDefaultAsync(r => r.Id == id);
         if (record is null) return NotFound();
         if (record.IsReturned) { TempData["Error"] = "This borrowing record was already returned."; return RedirectToAction(nameof(Index)); }
-        var changed = await db.Equipments.Where(e => e.Id == record.EquipmentId && e.AvailableStock + record.Quantity <= e.Quantity)
+        var changed = await db.Equipments.Where(e => e.Id == record.EquipmentId && e.AvailableStock + record.Quantity <= e.TotalQuantity)
             .ExecuteUpdateAsync(s => s.SetProperty(e => e.AvailableStock, e => e.AvailableStock + record.Quantity));
         if (changed == 0) { TempData["Error"] = "Stock could not be restored; please review the equipment quantities."; return RedirectToAction(nameof(Index)); }
         record.IsReturned = true; record.ReturnDate = DateTime.Now;

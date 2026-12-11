@@ -1,0 +1,8 @@
+@model IEnumerable<CampusEquipmentInventory.Models.Category>
+@{ ViewData["Title"] = "Categories"; }
+<div class="page-heading d-flex justify-content-between align-items-end"><div><span class="eyebrow">INVENTORY SETTINGS</span><h1 class="h2 mt-2">Equipment categories</h1><p class="text-secondary">Create and manage categories used by equipment.</p></div><a asp-action="Create" class="btn btn-primary">Add category</a></div>
+<div class="card inventory-card"><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Category</th><th>Equipment count</th><th>Actions</th></tr></thead><tbody>
+@foreach (var category in Model) { <tr><td class="fw-semibold">@category.Name</td><td>@category.Equipments.Count</td><td><div class="d-flex gap-2"><a asp-action="Edit" asp-route-id="@category.Id" class="btn btn-sm btn-light">Edit</a><form asp-action="Delete" method="post"><input type="hidden" name="id" value="@category.Id"/><button class="btn btn-sm btn-outline-danger">Delete</button></form></div></td></tr> }
+@if (!Model.Any()) { <tr><td colspan="3" class="text-center py-4">No categories yet. Add one before registering equipment.</td></tr> }
+</tbody></table></div></div>
+<a asp-controller="Inventory" asp-action="Index" class="btn btn-link mt-3">Back to inventory</a>

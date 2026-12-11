@@ -9,3 +9,7 @@
 .vscode/
 *.user
 *.suo
+
+**/campus-inventory-fa4.db
+**/campus-inventory-fa4.db-shm
+**/campus-inventory-fa4.db-wal
