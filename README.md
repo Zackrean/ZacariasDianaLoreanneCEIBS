@@ -30,6 +30,10 @@ Open the local URL printed by `dotnet run`. SQLite creates `campus-inventory.db`
 - `Borrower` has many borrowing records and a unique student number.
 - `BorrowRecord` links one borrower to one equipment item and stores quantity, checkout date, and return status/date.
 
+## Screenshots
+
+Screenshots of the running inventory and borrowing pages and the main data/controller code are in [`Screenshots/`](Screenshots/).
+
 ## Activity branch workflow
 
-The implementation is on `feature/campus-equipment-inventory`. The assignment's requested main/feature merge-conflict exercise can be demonstrated by changing the shared navbar brand or footer in both branches, committing both changes, merging the feature branch into `main`, resolving the conflict markers in `Views/Shared/_Layout.cshtml`, and committing the resolved merge.
+The activity feature branch is `ZacariasDianaLoreanne`. Both it and `main` are pushed to the linked repository. The navbar/footer edits on each branch produced a content conflict in `CampusEquipmentInventory/Views/Shared/_Layout.cshtml`; the conflict was resolved and committed in the merge commit on `main`.
