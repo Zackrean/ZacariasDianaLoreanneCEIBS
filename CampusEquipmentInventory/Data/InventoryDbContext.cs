@@ -27,7 +27,7 @@ public class InventoryDbContext(DbContextOptions<InventoryDbContext> options) : 
             new Borrower { Id = 2, FullName = "Jamie Rivera", StudentNumber = "2024-0188" });
         modelBuilder.Entity<Equipment>().HasData(
             new Equipment { Id = 1, AssetTag = "AV-001", Name = "Wireless Projector", Brand = "Epson", Quantity = 4, AvailableStock = 4, UnitCost = 32999, IsActive = true, DateAdded = new DateTime(2025, 1, 15), CategoryId = 1 },
-            new Equipment { Id = 2, AssetTag = "IT-014", Name = "Laptop", Brand = "Lenovo", Quantity = 12, AvailableStock = 9, UnitCost = 45999, IsActive = true, DateAdded = new DateTime(2025, 2, 3), CategoryId = 2 },
+            new Equipment { Id = 2, AssetTag = "IT-014", Name = "Laptop", Brand = "Lenovo", Quantity = 12, AvailableStock = 12, UnitCost = 45999, IsActive = true, DateAdded = new DateTime(2025, 2, 3), CategoryId = 2 },
             new Equipment { Id = 3, AssetTag = "SP-008", Name = "Volleyball", Brand = "Molten", Quantity = 8, AvailableStock = 8, UnitCost = 1299, IsActive = true, DateAdded = new DateTime(2025, 3, 10), CategoryId = 3 });
     }
 }
